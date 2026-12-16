@@ -45,3 +45,35 @@ input,select,textarea{padding:12px;border:1px solid #ccd;border-radius:8px;font:
   .menu.open{display:flex}
   .contact{grid-template-columns:1fr}
 }
+
+/* ===== Estilo informal ===== */
+:root{--primary:#ffb703;--accent:#fb8500;--dark:#1d3557;--text:#33415c;--light:#fff8ec;--mint:#d8f3dc;--radius:22px}
+body{font-family:"Nunito",system-ui,sans-serif;background:#fffdf7}
+h1,h2{font-weight:900;letter-spacing:-.5px}
+h2{position:relative;display:table;margin:0 auto 40px}
+h2::after{content:"";position:absolute;left:-6px;right:-6px;bottom:4px;height:12px;background:var(--primary);opacity:.45;border-radius:8px;z-index:-1;transform:rotate(-1.5deg)}
+.header{background:#fffdf7;color:var(--dark);box-shadow:0 2px 0 #f0e6d2}
+.logo span{color:var(--accent);font-family:"Caveat",cursive;font-size:1.6rem;margin-left:4px}
+.menu-btn{color:var(--dark)}
+.btn{border-radius:50px;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn-outline{border-color:var(--dark);color:var(--dark);background:#fff}
+.hero{background:var(--light);color:var(--dark);padding:90px 0 120px;position:relative;overflow:hidden}
+.hero::before{content:"🔑";position:absolute;right:6%;top:20%;font-size:11rem;transform:rotate(18deg);opacity:.9}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:#fffdf7;clip-path:ellipse(70% 100% at 50% 100%)}
+.badge{font-family:"Caveat",cursive;font-size:1.5rem;background:var(--mint);color:var(--dark);transform:rotate(-2deg);padding:4px 16px}
+.lead{opacity:1}
+.section.alt{background:var(--mint)}
+.card{border:none;border-radius:var(--radius);box-shadow:6px 6px 0 var(--primary);border:2px solid var(--dark)}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card:hover{transform:rotate(0) scale(1.03)}
+.features li::before{content:"👉"}
+.stats>div{background:#fff;border:2px dashed var(--dark);border-radius:var(--radius);padding:20px}
+.zones{font-family:"Caveat",cursive;font-size:1.6rem;line-height:1.5}
+details{border:2px solid var(--dark)}
+input,select,textarea{border:2px solid var(--dark);border-radius:14px;background:#fff}
+.phone a{color:var(--accent);font-family:"Caveat",cursive;font-size:2.8rem}
+.footer{background:var(--dark);color:#fff}
+.float-call{background:var(--accent);animation:wiggle 2.5s infinite}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-15deg)}96%{transform:rotate(15deg)}}
+@media(max-width:760px){.hero::before{font-size:5rem;top:auto;bottom:40px;opacity:.4}.menu{background:#fffdf7}}
