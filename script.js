@@ -37,3 +37,15 @@ form.addEventListener('submit', e => {
   msg.textContent = '¡Gracias! Te llamaremos en unos minutos.';
   form.reset();
 });
+
+// Efecto 3D: inclinación de tarjetas siguiendo el ratón (solo con puntero fino)
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg) translateZ(10px)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+}
