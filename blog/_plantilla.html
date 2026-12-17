@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="https://carlosjavierrodriguezchamizoesic.github.io/miwebdeprueba/blog/posts/{{SLUG}}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"BlogPosting","headline":"{{TITLE}}","description":"{{DESCRIPTION}}","datePublished":"{{FECHA}}","inLanguage":"es-ES",
+     "author":{"@type":"Organization","name":"Cerrajería Madrid"},
+     "mainEntityOfPage":"https://carlosjavierrodriguezchamizoesic.github.io/miwebdeprueba/blog/posts/{{SLUG}}.html"},
+    {"@type":"FAQPage","mainEntity":{{FAQ_JSONLD}}}
+  ]}
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="../../index.html" class="logo">🔑 Cerrajería<span>Madrid</span></a>
+      <nav class="menu">
+        <a href="../index.html">Blog</a>
+        <a href="../../index.html#contacto" class="btn btn-small">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container post">
+    <p class="post-date"><time datetime="{{FECHA}}">{{FECHA_LEGIBLE}}</time></p>
+    {{CONTENIDO}}
+    <aside class="post-cta">
+      <p>¿Necesitas un cerrajero ahora?</p>
+      <a href="tel:+34600000000" class="btn btn-primary">📞 Llamar ahora</a>
+    </aside>
+  </main>
+</body>
+</html>

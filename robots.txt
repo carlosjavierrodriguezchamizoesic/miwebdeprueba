@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carlosjavierrodriguezchamizoesic.github.io/miwebdeprueba/sitemap.xml
