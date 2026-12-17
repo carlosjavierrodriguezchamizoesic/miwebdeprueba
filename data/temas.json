@@ -1,0 +1,15 @@
+{
+  "nota": "Backlog de temas. El investigador toma el primero con estado 'pendiente'. Si no quedan, propone 5 nuevos y los añade.",
+  "temas": [
+    {"tema": "Qué hacer si te quedas fuera de casa en Madrid", "keyword": "me he quedado fuera de casa", "estado": "pendiente"},
+    {"tema": "Cuánto cuesta un cerrajero urgente en Madrid", "keyword": "precio cerrajero urgente madrid", "estado": "pendiente"},
+    {"tema": "Cómo elegir un bombín antibumping", "keyword": "bombin antibumping", "estado": "pendiente"},
+    {"tema": "Cómo evitar timos de cerrajeros", "keyword": "estafa cerrajero", "estado": "pendiente"},
+    {"tema": "Cambiar la cerradura tras una mudanza", "keyword": "cambiar cerradura al mudarse", "estado": "pendiente"},
+    {"tema": "Qué hacer tras un robo en casa: denuncia y seguro", "keyword": "que hacer despues de un robo en casa", "estado": "pendiente"},
+    {"tema": "Puerta acorazada vs puerta blindada", "keyword": "puerta acorazada o blindada", "estado": "pendiente"},
+    {"tema": "Cómo saber si te han hecho el método bumping", "keyword": "metodo bumping", "estado": "pendiente"},
+    {"tema": "Okupación: cómo proteger una vivienda vacía", "keyword": "proteger vivienda vacia okupas", "estado": "pendiente"},
+    {"tema": "Llave rota dentro de la cerradura: qué hacer", "keyword": "llave rota dentro de la cerradura", "estado": "pendiente"}
+  ]
+}
