@@ -2,7 +2,7 @@ name: Publicar blog
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: ["**"]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   fusionar:
     # Fusiona en main las ramas claude/** que solo tocan contenido del blog
-    if: startsWith(github.ref, 'refs/heads/claude/')
+    if: startsWith(github.ref, 'refs/heads/claude/') && github.ref_name != github.event.repository.default_branch
     runs-on: ubuntu-latest
     outputs:
       fusionado: ${{ steps.merge.outputs.fusionado }}
@@ -25,28 +25,30 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - id: merge
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "orquesta-blog"
           git config user.email "orquesta-blog@users.noreply.github.com"
-          CAMBIOS=$(git diff --name-only origin/main...HEAD)
+          CAMBIOS=$(git diff --name-only "origin/$BASE...HEAD")
           echo "$CAMBIOS"
           FUERA=$(echo "$CAMBIOS" | grep -vE '^(blog/|data/|sitemap\.xml$|feed\.xml$)' || true)
           if [ -z "$CAMBIOS" ] || [ -n "$FUERA" ]; then
             echo "No se fusiona: hay cambios fuera del blog o no hay cambios."; echo "fusionado=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          git checkout main
+          git checkout "$BASE"
           git merge --no-ff "$GITHUB_REF_NAME" -m "Publica blog desde $GITHUB_REF_NAME"
-          git push origin main
+          git push origin "$BASE"
           echo "fusionado=si" >> "$GITHUB_OUTPUT"
 
   desplegar:
     needs: [fusionar]
-    if: always() && (github.ref == 'refs/heads/main' || needs.fusionar.outputs.fusionado == 'si')
+    if: always() && (github.ref_name == github.event.repository.default_branch || needs.fusionar.outputs.fusionado == 'si')
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: "${{ github.event.repository.default_branch }}" }
       - run: python3 scripts/build_blog.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

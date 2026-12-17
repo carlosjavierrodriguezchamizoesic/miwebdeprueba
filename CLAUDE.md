@@ -25,4 +25,4 @@ Idioma: español de España. Negocio: cerrajería urgente 24 h en Madrid (ver `i
 
 ## Publicación
 Haz push a la rama de trabajo que te indique la sesión (`claude/...`). El workflow `.github/workflows/publicar.yml`
-fusiona automáticamente en `main` las ramas `claude/**` que solo tocan `blog/`, `data/`, `sitemap.xml` y `feed.xml`, y despliega GitHub Pages.
+fusiona automáticamente en la rama por defecto del repositorio las ramas `claude/**` que solo tocan `blog/`, `data/`, `sitemap.xml` y `feed.xml`, y despliega GitHub Pages.
