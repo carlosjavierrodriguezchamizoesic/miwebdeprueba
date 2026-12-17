@@ -37,3 +37,17 @@ form.addEventListener('submit', e => {
   msg.textContent = '¡Gracias! Te llamaremos en unos minutos.';
   form.reset();
 });
+
+// Material: sombra en la barra al hacer scroll
+const header = document.querySelector('.header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 0));
+
+// Material: efecto ripple en botones
+document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', e => {
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+  const span = document.createElement('span');
+  span.className = 'ripple';
+  span.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
+  b.appendChild(span);
+  setTimeout(() => span.remove(), 500);
+}));
